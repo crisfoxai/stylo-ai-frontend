@@ -7,12 +7,18 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { useRequireAuth } from "@/lib/hooks/use-require-auth";
 
 const CATEGORIES = ["Todas", "Tops", "Bottoms", "Zapatos", "Accesorios", "Abrigos"];
 
 export default function WardrobePage() {
+  const { user, loading } = useRequireAuth();
   const [activeFilter, setActiveFilter] = useState("Todas");
   const [searchQuery, setSearchQuery] = useState("");
+
+  if (loading || !user) {
+    return null;
+  }
 
   return (
     <main className="min-h-screen bg-background">
@@ -52,7 +58,11 @@ export default function WardrobePage() {
             ))}
           </div>
 
-          <p className="text-sm text-muted-foreground mb-6">0 prendas</p>
+          <p className="text-sm text-muted-foreground mb-6">
+            {activeFilter !== "Todas"
+              ? `0 prendas en "${activeFilter}"`
+              : "0 prendas"}
+          </p>
 
           <Card>
             <CardContent className="p-12 text-center">

@@ -15,9 +15,18 @@ import {
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { toast } from "@/components/ui/toast";
 import { useAuth } from "@/components/providers/auth-provider";
+import { useRequireAuth } from "@/lib/hooks/use-require-auth";
+import type { LucideIcon } from "lucide-react";
 
-const SECTIONS = [
+interface SettingsItem {
+  icon: LucideIcon;
+  label: string;
+  href: string;
+}
+
+const SECTIONS: { title: string; items: SettingsItem[] }[] = [
   {
     title: "Cuenta",
     items: [
@@ -46,10 +55,60 @@ const SECTIONS = [
   },
 ];
 
+function SettingsItemRow({ item }: { item: SettingsItem }) {
+  const isComingSoon = item.href === "#";
+  const className =
+    `flex items-center justify-between p-4 hover:bg-muted/50 transition-colors w-full text-left${isComingSoon ? " opacity-60" : ""}`;
+
+  const content = (
+    <>
+      <div className="flex items-center gap-3">
+        <item.icon className="w-5 h-5 text-muted-foreground" />
+        <span className="text-sm">{item.label}</span>
+        {isComingSoon && (
+          <span className="text-xs text-muted-foreground bg-muted px-2 py-0.5 rounded-full">
+            Pronto
+          </span>
+        )}
+      </div>
+      <ChevronRight className="w-4 h-4 text-muted-foreground" />
+    </>
+  );
+
+  if (isComingSoon) {
+    return (
+      <button
+        className={className}
+        onClick={() =>
+          toast({
+            title: "Próximamente",
+            description: `${item.label} estará disponible pronto.`,
+          })
+        }
+      >
+        {content}
+      </button>
+    );
+  }
+
+  return (
+    <Link href={item.href} className={className}>
+      {content}
+    </Link>
+  );
+}
+
 export default function SettingsPage() {
-  const { user, signOut } = useAuth();
+  const { user, loading } = useRequireAuth();
+  const { signOut } = useAuth();
   const router = useRouter();
-  const displayName = user?.displayName || user?.email?.split("@")[0] || "Usuario";
+
+  if (loading || !user) {
+    return null;
+  }
+
+  const displayName =
+    user.displayName || user.email?.split("@")[0] || "Usuario";
 
   const handleSignOut = async () => {
     await signOut();
@@ -74,9 +133,7 @@ export default function SettingsPage() {
               </div>
               <div>
                 <p className="font-semibold">{displayName}</p>
-                <p className="text-sm text-muted-foreground">
-                  {user?.email || "email@example.com"}
-                </p>
+                <p className="text-sm text-muted-foreground">{user.email}</p>
               </div>
             </CardContent>
           </Card>
@@ -89,17 +146,7 @@ export default function SettingsPage() {
               <Card>
                 <CardContent className="p-0 divide-y divide-border">
                   {section.items.map((item) => (
-                    <Link
-                      key={item.label}
-                      href={item.href}
-                      className="flex items-center justify-between p-4 hover:bg-muted/50 transition-colors"
-                    >
-                      <div className="flex items-center gap-3">
-                        <item.icon className="w-5 h-5 text-muted-foreground" />
-                        <span className="text-sm">{item.label}</span>
-                      </div>
-                      <ChevronRight className="w-4 h-4 text-muted-foreground" />
-                    </Link>
+                    <SettingsItemRow key={item.label} item={item} />
                   ))}
                 </CardContent>
               </Card>
@@ -118,14 +165,14 @@ export default function SettingsPage() {
           <div className="text-center mt-8 space-y-1">
             <Link
               href="/legal/terms"
-              className="text-xs text-muted-foreground hover:underline"
+              className="text-xs text-muted-foreground underline hover:text-accent"
             >
               Términos de uso
             </Link>
             <span className="text-xs text-muted-foreground mx-2">·</span>
             <Link
               href="/legal/privacy"
-              className="text-xs text-muted-foreground hover:underline"
+              className="text-xs text-muted-foreground underline hover:text-accent"
             >
               Privacidad
             </Link>

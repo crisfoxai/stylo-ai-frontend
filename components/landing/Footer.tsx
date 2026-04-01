@@ -19,13 +19,13 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-heading font-semibold mb-4">Producto</h4>
+            <h3 className="font-heading font-semibold mb-4">Producto</h3>
             <ul className="space-y-2">
               {FOOTER_LINKS.producto.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-muted-foreground hover:text-accent transition-colors"
+                    className="text-sm text-muted-foreground underline decoration-muted-foreground/40 hover:text-accent hover:decoration-accent transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -35,13 +35,13 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-heading font-semibold mb-4">Legal</h4>
+            <h3 className="font-heading font-semibold mb-4">Legal</h3>
             <ul className="space-y-2">
               {FOOTER_LINKS.legal.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-muted-foreground hover:text-accent transition-colors"
+                    className="text-sm text-muted-foreground underline decoration-muted-foreground/40 hover:text-accent hover:decoration-accent transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -51,13 +51,13 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-heading font-semibold mb-4">Empresa</h4>
+            <h3 className="font-heading font-semibold mb-4">Empresa</h3>
             <ul className="space-y-2">
               {FOOTER_LINKS.empresa.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-muted-foreground hover:text-accent transition-colors"
+                    className="text-sm text-muted-foreground underline decoration-muted-foreground/40 hover:text-accent hover:decoration-accent transition-colors"
                   >
                     {link.label}
                   </Link>

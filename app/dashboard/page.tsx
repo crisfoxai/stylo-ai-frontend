@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { ScanLine, Shirt, Heart, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { useAuth } from "@/components/providers/auth-provider";
+import { useRequireAuth } from "@/lib/hooks/use-require-auth";
 import { getGreeting } from "@/lib/utils";
 
 const quickActions = [
@@ -16,7 +16,11 @@ const quickActions = [
 ];
 
 export default function DashboardPage() {
-  const { user } = useAuth();
+  const { user, loading } = useRequireAuth();
+
+  if (loading || !user) {
+    return null;
+  }
   const greeting = getGreeting();
   const displayName = user?.displayName || user?.email?.split("@")[0] || "Usuario";
 
@@ -83,7 +87,7 @@ export default function DashboardPage() {
             </h2>
             <Link
               href="/wardrobe"
-              className="text-sm text-accent hover:underline"
+              className="text-sm text-accent underline hover:text-accent/80"
             >
               Ver todo
             </Link>

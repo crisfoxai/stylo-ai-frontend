@@ -39,7 +39,7 @@ export function FAQ() {
           ¿No encuentras respuesta?{" "}
           <a
             href="mailto:hello@styloai.app"
-            className="text-accent hover:underline"
+            className="text-accent underline hover:text-accent/80"
           >
             Contáctanos
           </a>

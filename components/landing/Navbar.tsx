@@ -48,9 +48,9 @@ export function Navbar() {
               key={item.href}
               href={item.href}
               className={cn(
-                "text-sm transition-colors hover:text-accent",
+                "text-sm transition-colors hover:text-accent hover:underline",
                 pathname === item.href
-                  ? "text-accent font-medium"
+                  ? "text-accent font-medium underline"
                   : "text-muted-foreground"
               )}
             >

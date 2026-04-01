@@ -6,12 +6,12 @@
   :root {
     --background: 0 0% 98%;
     --foreground: 0 0% 10%;
-    --accent: 19 46% 57%;
+    --accent: 19 46% 45%;
     --accent-foreground: 0 0% 98%;
     --muted: 240 5% 96%;
-    --muted-foreground: 240 4% 46%;
+    --muted-foreground: 240 5% 34%;
     --border: 240 6% 90%;
-    --ring: 19 46% 57%;
+    --ring: 19 46% 45%;
     --radius: 0.75rem;
     --card: 0 0% 100%;
     --card-foreground: 0 0% 10%;

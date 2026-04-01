@@ -13,6 +13,7 @@ import {
   signInWithEmail,
   signUpWithEmail,
   signInWithGoogle,
+  signInWithApple,
 } from "@/lib/firebase";
 import {
   loginSchema,
@@ -72,6 +73,19 @@ export default function AuthPage() {
     }
   };
 
+  const handleApple = async () => {
+    try {
+      await signInWithApple();
+      router.push("/dashboard");
+    } catch {
+      toast({
+        title: "Error",
+        description: "No se pudo iniciar sesión con Apple.",
+        variant: "destructive",
+      });
+    }
+  };
+
   return (
     <main className="min-h-screen flex items-center justify-center bg-background px-4">
       <motion.div
@@ -94,6 +108,14 @@ export default function AuthPage() {
             onClick={handleGoogle}
           >
             Continuar con Google
+          </Button>
+
+          <Button
+            variant="outline"
+            className="w-full mb-3 h-12"
+            onClick={handleApple}
+          >
+            Continuar con Apple
           </Button>
 
           <div className="relative my-6">
@@ -202,7 +224,7 @@ export default function AuthPage() {
             <button
               type="button"
               onClick={() => setIsLogin(!isLogin)}
-              className="text-accent hover:underline font-medium"
+              className="text-accent underline font-medium hover:text-accent/80"
             >
               {isLogin ? "Registrate" : "Iniciá sesión"}
             </button>

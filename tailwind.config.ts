@@ -24,7 +24,7 @@ const config: Config = {
     extend: {
       colors: {
         accent: {
-          DEFAULT: "#C67A5C",
+          DEFAULT: "#A85A3E",
           50: "#fdf5f2",
           100: "#fae8e0",
           200: "#f4cfc0",
@@ -44,10 +44,10 @@ const config: Config = {
         foreground: "#1A1A1A",
         muted: {
           DEFAULT: "#F4F4F5",
-          foreground: "#71717A",
+          foreground: "#52525B",
         },
         border: "#E4E4E7",
-        ring: "#C67A5C",
+        ring: "#A85A3E",
         card: {
           DEFAULT: "#FFFFFF",
           foreground: "#1A1A1A",
