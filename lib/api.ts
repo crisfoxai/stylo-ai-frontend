@@ -103,3 +103,11 @@ export function useUserProfile(token: string) {
     enabled: !!token,
   });
 }
+
+// Sync user profile with backend after signup/login
+export async function syncUserProfile(token: string) {
+  return apiFetch("/api/v1/user/profile", {
+    method: "POST",
+    headers: getAuthHeaders(token),
+  });
+}

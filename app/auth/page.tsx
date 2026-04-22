@@ -15,6 +15,7 @@ import {
   signInWithGoogle,
   signInWithApple,
 } from "@/lib/firebase";
+import { syncUserProfile } from "@/lib/api";
 import {
   loginSchema,
   registerSchema,
@@ -34,9 +35,20 @@ export default function AuthPage() {
     resolver: zodResolver(registerSchema),
   });
 
+  const syncProfile = async (user: import("firebase/auth").UserCredential) => {
+    try {
+      const token = await user.user.getIdToken();
+      await syncUserProfile(token);
+    } catch {
+      // Profile sync failure is non-blocking — user is already authenticated
+      console.warn("Failed to sync profile with backend");
+    }
+  };
+
   const handleLogin = async (data: LoginFormData) => {
     try {
-      await signInWithEmail(data.email, data.password);
+      const credential = await signInWithEmail(data.email, data.password);
+      await syncProfile(credential);
       router.push("/dashboard");
     } catch {
       toast({
@@ -49,7 +61,8 @@ export default function AuthPage() {
 
   const handleRegister = async (data: RegisterFormData) => {
     try {
-      await signUpWithEmail(data.email, data.password);
+      const credential = await signUpWithEmail(data.email, data.password);
+      await syncProfile(credential);
       router.push("/dashboard");
     } catch {
       toast({
@@ -62,7 +75,8 @@ export default function AuthPage() {
 
   const handleGoogle = async () => {
     try {
-      await signInWithGoogle();
+      const credential = await signInWithGoogle();
+      await syncProfile(credential);
       router.push("/dashboard");
     } catch {
       toast({
@@ -75,7 +89,8 @@ export default function AuthPage() {
 
   const handleApple = async () => {
     try {
-      await signInWithApple();
+      const credential = await signInWithApple();
+      await syncProfile(credential);
       router.push("/dashboard");
     } catch {
       toast({

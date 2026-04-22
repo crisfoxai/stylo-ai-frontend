@@ -5,11 +5,18 @@ import { Sparkles, Cloud, Smile, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { useRequireAuth } from "@/lib/hooks/use-require-auth";
 
 const MOODS = ["Casual", "Formal", "Atrevido", "Relajado", "Energético"];
 const EVENTS = ["Trabajo", "Cita", "Brunch", "Gym", "Fiesta", "Día libre"];
 
 export default function RecommendationsPage() {
+  const { user, loading } = useRequireAuth();
+
+  if (loading || !user) {
+    return null;
+  }
+
   return (
     <main className="min-h-screen bg-background">
       <div className="container py-8 max-w-4xl">
